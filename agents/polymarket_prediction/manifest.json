@@ -1,0 +1,18 @@
+{
+  "name": "polymarket_prediction",
+  "version": "2.0.0",
+  "description": "Polymarket event prediction, arbitrage scanning, and conditional auto-betting agent.",
+  "permissions": [
+    "web.search",
+    "polymarket.get_short_term_markets",
+    "polymarket.get_market_odds",
+    "polymarket.get_wallet_balance",
+    "polymarket.get_arbitrage_scan",
+    "polymarket.place_order"
+  ],
+  "runtime": "python3",
+  "entrypoint": "SKILL.md",
+  "guardrails": {
+    "max_iterations": 5
+  }
+}

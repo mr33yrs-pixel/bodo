@@ -1,0 +1,11 @@
+{
+  "tools": {
+    "allow": ["web_search", "web_fetch", "supabase.*", "polymarket.*", "technical_analysis.*"],
+    "deny": ["system.shutdown", "filesystem.delete_root"],
+    "profiles": {
+      "medical": ["web_search", "supabase.read"],
+      "financial": ["polymarket.read", "technical_analysis.run"],
+      "recruitment": ["web_search", "web_browse"]
+    }
+  }
+}

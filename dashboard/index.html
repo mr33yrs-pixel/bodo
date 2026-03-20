@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Agent Monitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --bg: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            padding: 0 2rem 2rem 2rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .mascot-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        #mascot-svg {
+            width: 250px;
+            height: 250px;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .status-badge {
+            margin-top: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding-left: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>OpenClaw Intelligence Monitor</h1>
+    </header>
+
+    <div class="dashboard">
+        <div class="card mascot-card">
+            <h2>Agent Presence</h2>
+            <div class="mascot-container">
+                <!-- SVG injected by mascot.js -->
+                <div id="mascot-placeholder"></div>
+                <div id="agent-status" class="status-badge">Aman pak (Idle)</div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="stats-grid">
+                <div class="card stat-item">
+                    <div id="stat-tokens" class="stat-value">0</div>
+                    <div class="stat-label">Tokens Used</div>
+                </div>
+                <div class="card stat-item">
+                    <div id="stat-cost" class="stat-value">$0.00</div>
+                    <div class="stat-label">Estimated Cost</div>
+                </div>
+                <div class="card stat-item">
+                    <div id="stat-confidence" class="stat-value">100%</div>
+                    <div class="stat-label">Model Health</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Activity Analysis</h2>
+                <canvas id="usageChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="mascot.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

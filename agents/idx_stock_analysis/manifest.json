@@ -1,0 +1,15 @@
+{
+  "name": "idx_stock_analysis",
+  "version": "1.0.0",
+  "description": "Institutional-grade analysis of the Indonesian Stock Market.",
+  "permissions": [
+    "idx.api.read",
+    "market.data.fetch"
+  ],
+  "runtime": "python3",
+  "entrypoint": "SKILL.md",
+  "guardrails": {
+    "max_iterations": 3,
+    "periodic_trigger": "0 9 * * 3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "medical_rag",
+  "version": "1.0.0",
+  "description": "Medical domain RAG skill using Supabase and scientific web search.",
+  "permissions": [
+    "supabase.read",
+    "web.search",
+    "web.browse"
+  ],
+  "runtime": "python3",
+  "entrypoint": "SKILL.md",
+  "guardrails": {
+    "max_iterations": 2,
+    "scientific_sources_only": true
+  }
+}

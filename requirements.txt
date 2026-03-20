@@ -1,0 +1,14 @@
+langchain
+langchain-openai
+langgraph
+tavily-python
+supabase
+python-dotenv
+pydantic
+apscheduler
+fastapi
+uvicorn
+websockets
+# Polymarket trading SDK + HTTP client
+py-clob-client
+requests

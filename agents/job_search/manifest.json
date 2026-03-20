@@ -1,0 +1,17 @@
+{
+  "name": "job_search",
+  "version": "1.0.0",
+  "description": "Automated job search skill for specific professional categories.",
+  "permissions": [
+    "web.search",
+    "web.browse",
+    "resume_parser",
+    "notifications"
+  ],
+  "runtime": "python3",
+  "entrypoint": "SKILL.md",
+  "guardrails": {
+    "max_iterations": 3,
+    "target_portals_limit": 10
+  }
+}

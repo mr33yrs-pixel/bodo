@@ -1,0 +1,35 @@
+{
+  "system": {
+    "name": "OpenClaw-Orchestrator",
+    "version": "1.5.0",
+    "mode": "production"
+  },
+  "models": {
+    "soul": "gpt-5.3",
+    "skills": "glm-4.7"
+  },
+  "logging": {
+    "level": "info",
+    "file": "/tmp/openclaw/logs/session.jsonl",
+    "console": true
+  },
+  "sessions": {
+    "history_limit": 5,
+    "max_tokens": 4096,
+    "idle_timeout": 3600
+  },
+  "automation": {
+    "cron_enabled": true,
+    "webhooks": []
+  },
+  "monitoring": {
+    "show_usage_footer": "full",
+    "track_cost": true,
+    "alert_threshold_usd": 5.0
+  },
+  "diagnostics": {
+    "otel_enabled": true,
+    "otel_endpoint": "http://localhost:4318",
+    "otel_logs": true
+  }
+}

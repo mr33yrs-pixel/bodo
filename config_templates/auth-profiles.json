@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "default": {
+      "providers": {
+        "openai": {
+          "api_key": "SecretRef(OPENAI_API_KEY)"
+        },
+        "glm": {
+          "api_key": "SecretRef(GLM_API_KEY)"
+        },
+        "supabase": {
+          "url": "SecretRef(SUPABASE_URL)",
+          "anon_key": "SecretRef(SUPABASE_ANON_KEY)"
+        }
+      }
+    }
+  }
+}
