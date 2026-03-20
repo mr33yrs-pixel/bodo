@@ -46,6 +46,7 @@ test_stdout*.log
 tests/
 test_*/
 *_test.py
+test_*.py
 test_stdout.log
 test_stdout_utf8.log
 scripts/win_rate_backtest.py
